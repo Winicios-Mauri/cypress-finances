@@ -23,15 +23,21 @@ describe('Transações', () => {
 
     it('Excluir Transação', () => {
         criarTransacao('Salário', 8000)
+        // cy.contains(".description", 'Salário')
+        //     .parent()
+        //     .find('img')
+        //     .click()
+
         cy.contains(".description", 'Salário')
-            .parent()
-            .find('img')
+            .siblings()
+            .children('img')
             .click()
-        cy.get('tbody tr').should("have.length", 1)
+
+        cy.get('tbody tr').should("have.length", 0)
     });
 })
 
-function criarTransacao(descricao, valor){
+function criarTransacao(descricao, valor) {
     cy.contains('+ Nova Transação').click()
     cy.get('#description').type(descricao)
     cy.get('#amount').type(valor)
