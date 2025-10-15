@@ -23,6 +23,7 @@ describe('Transações', () => {
 
     it('Excluir Transação', () => {
         criarTransacao('Salário', 8000)
+        // teste
         // cy.contains(".description", 'Salário')
         //     .parent()
         //     .find('img')
